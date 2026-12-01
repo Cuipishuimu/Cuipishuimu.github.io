@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>木晨希在线引体向上</title>
+<style>
+body{margin:0;padding:0;font-family:sans-serif;background:#fff;overflow:hidden;}
+#mask{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:99;display:flex;justify-content:center;align-items:center;}
+.modal{background:#fff;padding:30px;border-radius:5px;text-align:center;box-shadow:0 0 10px rgba(0,0,0,0.2);}
+.modal p{margin:0 0 20px;font-size:14px;color:#333;}
+button{background:#007bff;color:#fff;border:none;padding:10px 20px;font-size:16px;border-radius:3px;cursor:pointer;}
+#app{display:none;width:100%;height:100vh;flex-direction:column;justify-content:center;align-items:center;}
+#img-box{margin-bottom:20px;transition:transform 0.3s;}
+#img-box img{max-height:60vh;max-width:90vw;}
+#count{margin-bottom:20px;font-size:18px;font-weight:bold;}
+#btn-action{background:#28a745;}
+</style>
+</head>
+<body>
+
+<div id="mask">
+<div class="modal">
+<p>欢迎来到木晨希的专属空间</p>
+<button id="btn-enter">确定进入</button>
+</div>
+</div>
+
+<div id="app">
+<div id="img-box"><img src="muchenxi.png" alt="木晨希"></div>
+<div id="count">已拉个数：<span id="num">0</span></div>
+<button id="btn-action">点我拉一个</button>
+</div>
+
+<script>
+var mask=document.getElementById("mask"),app=document.getElementById("app"),btnEnter=document.getElementById("btn-enter"),btnAction=document.getElementById("btn-action"),imgBox=document.getElementById("img-box"),numEl=document.getElementById("num");
+var count=0,isPulling=false;
+
+btnEnter.onclick=function(){
+    mask.style.display="none";
+    app.style.display="flex";
+};
+
+btnAction.onclick=function(){
+    if(isPulling)return;
+    isPulling=true;
+    count++;
+    numEl.innerHTML=count;
+    imgBox.style.transform="translateY(-40px)";
+    
+    setTimeout(function(){
+        imgBox.style.transform="translateY(0)";
+        setTimeout(function(){
+            isPulling=false;
+        },300);
+    },300);
+};
+</script>
+
+</body>
+</html>
